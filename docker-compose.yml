@@ -1,0 +1,13 @@
+services:
+  bot:
+    build:
+      dockerfile: docker/Dockerfile
+      context: .
+    volumes:
+      - ./data:/app/data
+    environment:
+      - CRON_SCHEDULE=* * * * *
+      - MAX_POSTS=20
+      - DESCRIPTION_KEYWORD=autocomment_bot
+    env_file: .env
+    restart: unless-stopped
